@@ -1,0 +1,60 @@
+
+@import "tailwindcss";
+
+.page-background {
+  min-height: 100vh;
+  background-image: url("/FloraDesk-Gestion-de-P-pini-re-M-t-o-Agricole/src/images/pexels-aneesh-thazhathethil-2158504385-35996089.jpg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size:cover ;
+  background-attachment:fixed;
+}
+/* Image de fond du header */
+.header-background {
+  top: 0;
+  left: 0;
+  position: fixed;
+  width: 100%;
+  z-index: 50;
+  background-size: cover;
+  background-position:left ;
+  background-image: url("/FloraDesk-Gestion-de-P-pini-re-M-t-o-Agricole/src/images/header.png");
+}
+
+/* Mobile */
+main {
+  padding-top: 150px;
+}
+
+/* PC */
+@media (min-width: 1024px) {
+  main {
+    padding-top: 100px;
+  }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes leafFloat {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-5px) rotate(8deg); }
+}
+
+/* Active Navigation Link */
+body:has(#dashboard:target) nav a[href="#dashboard"],
+body:has(#inventory:target) nav a[href="#inventory"],
+body:has(#weather:target) nav a[href="#weather"],
+body:has(#add-plant:target) nav a[href="#add-plant"] {
+    background-color: #dcfce7;
+    color: #166534;
+    box-shadow: 0 2px 8px rgb(22 101 52 / 10%);
+}
+
+/* Default Active Link */
+body:not(:has(:target)) nav a[href="#dashboard"] {
+    background-color: #dcfce7;
+    color: #166534;
+}
