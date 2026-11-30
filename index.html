@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FloraDesk - Gestion de pépinière et météo agricole">
+
+    <title>FloraDesk | Gestion de Pépinière</title>
+
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body class="page-background">
+    <!-- Header -->
+    <header id="header" class="header-background">
+        <div
+            class="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-3 gap-y-3 px-4 py-3 sm:flex sm:justify-between sm:gap-5 sm:px-6 lg:px-14">
+
+            <!-- Logo & Brand -->
+            <a href="#dashboard" class="group flex items-center gap-2">
+                <img src="./src/images/plant.png" alt="FloraDesk Logo"
+                    class="h-10 w-10 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <span class="flex flex-col">
+                    <span
+                        class="text-xl font-bold leading-tight tracking-tight text-gray-950 transition-colors duration-300 group-hover:text-green-700">FloraDesk</span>
+                    <span class="text-xs text-gray-600">Gestion de Pépinière</span>
+                </span>
+            </a>
+            <!-- Navigation -->
+
+            <nav aria-label="Navigation principale"
+                class="col-span-2 row-start-2 flex items-center justify-between gap-1 sm:col-span-1 sm:row-auto sm:justify-center sm:gap-3 lg:gap-5">
+
+                <a href="#dashboard" data-nav-link
+                    class="group flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-100 hover:text-green-800 hover:shadow-md sm:gap-2 sm:px-4">
+                    <img src="./src/images/home.png" alt=""
+                        class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110">
+                    <span>Accueil</span>
+                </a>
+
+                <a href="#inventory" data-nav-link
+                    class="group flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-100 hover:text-green-800 hover:shadow-md sm:gap-2 sm:px-4">
+                    <img src="./src/images/file.png" alt=""
+                        class="h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-110">
+                    <span>Inventaire</span>
+                </a>
+
+                <a href="#weather" data-nav-link
+                    class="group flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-100 hover:text-green-800 hover:shadow-md sm:gap-2 sm:px-4">
+                    <img src="./src/images/travel.png" alt=""
+                        class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110">
+                    <span>Météo</span>
+                </a>
+
+                <a href="#add-plant" data-nav-link
+                    class="group flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-100 hover:text-green-800 hover:shadow-md sm:gap-2 sm:px-4">
+                    <img src="./src/images/add.png" alt=""
+                        class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110">
+                    <span>Ajouter</span>
+                </a>
+            </nav>
+
+            <!-- User Actions -->
+            <div class="col-start-2 row-start-1 flex items-center justify-end gap-2 sm:col-auto sm:row-auto sm:gap-3">
+
+                <!-- Notifications -->
+                <button type="button" aria-label="Notifications"
+                    class="group relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-100 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                    <img src="./src/images/bell.png" alt="" aria-hidden="true"
+                        class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
+                    <span class="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"
+                        aria-label="Nouvelle notification"></span>
+                </button>
+
+                <!-- User Profile -->
+                <button type="button" aria-label="Profil utilisateur"
+                    class="group flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-gray-100 transition-all duration-300 hover:scale-105 hover:border-green-500 hover:bg-green-100 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                    <img src="./src/images/user.png" alt="" aria-hidden="true"
+                        class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110">
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Dashboard -->
+    <main id="dashboard" class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-14">
+
+        <!-- Welcome Section -->
+        <section id="welcome" class="mb-5 animate-[fadeIn_0.7s_ease-out]">
+            <h1 class="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Bonjour, Gestionnaire !
+                <img src="./src/images/plant.png" alt="" aria-hidden="true"
+                    class="h-8 w-8 object-contain animate-[leafFloat_3s_ease-in-out_infinite]">
+            </h1>
+            <p class="mt-1 text-sm text-yellow-100 sm:text-base">
+                Gérez votre pépinière, suivez votre stock et la météo de votre ferme.
+            </p>
+        </section>
+
+        <!-- KPI Statistics -->
+        <section id="statistics" aria-label="Statistiques de la pépinière"
+            class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+
+            <!-- Total Plants -->
+            <article
+                class="group flex items-center gap-4 rounded-2xl border border-green-200 bg-gradient-to-br from-green-50 to-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-green-100 sm:p-5">
+                <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <img src="./src/images/plant-outline.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain">
+                </div>
+                <div>
+                    <p id="total-plants" class="text-2xl font-bold text-gray-950 sm:text-3xl">120</p>
+                    <p class="text-sm font-medium text-gray-700 sm:text-base">Références</p>
+                </div>
+            </article>
+
+            <!-- Total Quantity -->
+            <article
+                class="group flex items-center gap-4 rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-100 sm:p-5">
+                <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sky-100 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <img src="./src/images/file.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain">
+                </div>
+                <div>
+                    <p id="total-quantity" class="text-2xl font-bold text-gray-950 sm:text-3xl">3 482</p>
+                    <p class="text-sm font-medium text-gray-700 sm:text-base">Unités en stock</p>
+                </div>
+            </article>
+
+            <!-- Stock Value -->
+            <article
+                class="group flex items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-100 sm:p-5">
+                <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-100 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <img src="./src/images/money.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain">
+                </div>
+                <div>
+                    <p id="stock-value" class="text-xl font-bold text-gray-950 sm:text-2xl">248 650 DH</p>
+                    <p class="text-sm font-medium text-gray-700 sm:text-base">Valeur du stock</p>
+                </div>
+            </article>
+
+            <!-- Critical Stock -->
+            <article
+                class="group flex items-center gap-4 rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-red-100 sm:p-5">
+                <div
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-100 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <img src="./src/images/danger.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain">
+                </div>
+                <div>
+                    <p id="critical-stock" class="text-2xl font-bold text-red-600 sm:text-3xl">8</p>
+                    <p class="text-sm font-medium text-gray-700 sm:text-base">Stock critique</p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Inventory & Weather -->
+        <section id="inventory-layout"
+            class="mt-7 grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_288px]">
+
+            <!-- Inventory -->
+            <section id="inventory" aria-labelledby="inventory-title"
+                class="min-w-0 rounded-2xl border border-black bg-white/80 p-4 shadow-sm sm:p-5">
+
+                <!-- Inventory Header -->
+                <div class="mb-4 flex items-center gap-3">
+                    <img src="./src/images/plant.png" alt="" aria-hidden="true" class="h-10 w-10 object-contain">
+                    <div>
+                        <h2 id="inventory-title" class="text-xl font-bold text-gray-950 sm:text-2xl">Inventaire des
+                            plantes</h2>
+                        <p class="text-sm text-gray-600">Recherchez, filtrez et triez vos plantes.</p>
+                    </div>
+                </div>
+
+                <!-- Search & Filters -->
+                <div
+                    class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
+
+                    <div class="relative">
+                        <label for="plant-search" class="sr-only">Rechercher une plante</label>
+                        <img src="./src/images/search.png" alt="" aria-hidden="true"
+                            class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 object-contain">
+                        <input id="plant-search" type="search" placeholder="Rechercher une plante..."
+                            class="h-11 w-full rounded-xl border border-gray-300 bg-white pl-11 pr-4 text-sm outline-none transition-all duration-300 placeholder:text-gray-500 focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                    </div>
+
+                    <div>
+                        <label for="category-filter" class="sr-only">Filtrer par catégorie</label>
+
+                        <select id="category-filter"
+                            class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                            <option value="all">Toutes les catégories</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+
+                    </div>
+
+                    <div>
+                        <label for="plant-sort" class="sr-only">Trier les plantes</label>
+                        <select id="plant-sort"
+                            class="h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                            <option value="name-asc">Trier : Nom (A-Z)</option>
+                            <option value="name-desc">Nom (Z-A)</option>
+                            <option value="price-asc">Prix croissant</option>
+                            <option value="price-desc">Prix décroissant</option>
+                            <option value="quantity-asc">Quantité croissante</option>
+                            <option value="quantity-desc">Quantité décroissante</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Plants Grid -->
+
+                <div id="plants-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+
+
+                    <!-- Plant Card 1 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/pFLY2_wz6VO0-3IpyD12E1q4LIX3dIWlZLKhvb3uHmFP7hSP2i39O76X8kpa79UpZUeNsU64fDFdcH2AIrcxlbVplxRxP1GGhu7VHUOzc7p6yb55_Pir2Xkd-qRWBabMgQc9WFOyKzxhToruWT6iu.jpg"
+                                alt="Menthe verte"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Menthe Verte</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Mentha spicata</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-green-700"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">46 unités</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">15 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Menthe Verte"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Menthe Verte"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 2 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/4Qle5Db75dpRH6t-epc7viWJwHRXyS9SBM-ZY3qNMgnJ27UMyK75hG70n-oFNYiujED_xKN6A1Zkkih9R_ljRoT48ss9hiAcTI0kQSvfzasc_qgHtL5XAeodDwqjLfABcknDsEXOjHSXNYfpy (1).jpg"
+                                alt="Basilic pourpre"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <span
+                                class="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-white px-1.5 py-1 text-[10px] font-bold text-red-600 shadow">
+                                <img src="./src/images/danger.png" alt="" class="h-3.5 w-3.5 shrink-0">Stock critique
+                            </span>
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Basilic Pourpre</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Ocimum basilicum</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-red-600"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">1 unité</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">16 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Basilic Pourpre"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Basilic Pourpre"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 3 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/4Qle5Db75dpRH6t-epc7viWJwHRXyS9SBM-ZY3qNMgnJ27UMyK75hG70n-oFNYiujED_xKN6A1Zkkih9R_ljRoT48ss9hiAcTI0kQSvfzasc_qgHtL5XAeodDwqjLfABcknDsEXOjHSXNYfpyySDd.jpg"
+                                alt="Romarin officinal"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Romarin Officinal</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Salvia rosmarinus</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-green-700"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">53 unités</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">15,5 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Romarin Officinal"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Romarin Officinal"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 4 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/5WU86zviwIXcPAzvkj07xDTWKNghTxNOOaSrbWxFailBcn7-ZM0NykFLU-Kx8IgJxHnUGfBlDsT1LUqscyL1ynhqFuDx0iFbBowhOcVyPHv0hYoUTI6QueEcSGV9KnSt8z67kfgXKarbd6lsVXrev.jpg"
+                                alt="Thym commun"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Thym Commun</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Thymus vulgaris</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-green-700"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">49 unités</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">35 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Thym Commun"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Thym Commun"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 5 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/60vsYyqlRzHQa8XIf_ZtrYjCFfxrhxRnJPMnj3elTWXq8OIgyY7loGTLk9-TWI5jMWY1R0iBde5HbwYsUnrGGJj2WAb0wuw8xbwweqap8xMxoKZTTswaeJbVAqG0vhBFX6HzBUSuTiebxrUg7qu-y.jpg"
+                                alt="Sauge officinale"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <span
+                                class="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-white px-1.5 py-1 text-[10px] font-bold text-red-600 shadow">
+                                <img src="./src/images/danger.png" alt="" class="h-3.5 w-3.5 shrink-0">Stock critique
+                            </span>
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Sauge Officinale</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Salvia officinalis</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-red-600"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">0 unité</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">30 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Sauge Officinale"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Sauge Officinale"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 6 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/gN1trPzel5CYRbf5cgRzrhWjP6fSorcU0Y3gZ_-Sn4VbnePx1m5Vy0C0_loZ_aOVCMHGe3FMD_EPOpW3ios4oXi0Athx19ykpURCXvn_HPGQ4dJ6LhRxqCZ6ZR8r1gxogr7FaHgmYY_kLjLYgwFNP.jpg"
+                                alt="Persil plat"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Persil Plat</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Petroselinum crispum</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-green-700"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">33 unités</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">13 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Persil Plat"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Persil Plat"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 7 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/JeTISKoYrZ9L89vus0cZy1nw0rLmQRPt-txlJVqlSd4RHY7MBYKEDkZ0jIvhsS8UHLWG0jXEWoaax-nI4BXzBpFjOAj27U9nEagrhpCdF5tt-4ZF11VYw7ZxgMZPHjxGIgKQcVdE-af8_ZvRlfs88.jpg"
+                                alt="Persil frisé"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Persil Frisé</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Petroselinum crispum</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-green-700"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">7 unités</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">14,5 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Persil Frisé"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Persil Frisé"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Plant Card 8 -->
+                    <article
+                        class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
+                        <div class="relative h-20 overflow-hidden sm:h-24">
+                            <img src="./src/images/U57oG3snA1BeDkD42A8VPdlg7Izb00WYaXmfW9QrzdxMKbl1YBtDc9XjKikX2G2pew2SL0bsk-eLYjbrCBK2XeTCURjR7h_nGRpoofvUQlsUauQUZQtLaqqyIYWq2SxqOkF062b3rcepbFb-gWbxG.jpg"
+                                alt="Coriandre fraîche"
+                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-2 sm:p-2.5">
+                            <span
+                                class="inline-block rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-800">Aromatique</span>
+                            <h3 class="mt-1 truncate text-xs font-bold text-gray-950 sm:text-sm">Coriandre Fraîche</h3>
+                            <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">Coriandrum sativum</p>
+                            <div class="mt-3 flex items-center justify-between gap-1">
+                                <span class="flex items-center gap-1 text-sm font-bold text-green-700"><img
+                                        src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">19 unités</span>
+                                <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
+                                        src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">19 DH</span>
+                            </div>
+                            <div class="mt-3 flex justify-end gap-2">
+                                <button type="button" data-action="edit" aria-label="Modifier Coriandre Fraîche"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
+                                    <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
+                                </button>
+                                <button type="button" data-action="delete" aria-label="Supprimer Coriandre Fraîche"
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+                                    <img src="./src/images/delete.png" alt="" class="h-5 w-5">
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Weather Panel -->
+            <aside id="weather" aria-labelledby="weather-title"
+                class="relative flex min-h-[430px] flex-col overflow-hidden rounded-2xl border border-black bg-gradient-to-b from-green-50 via-white to-green-50 p-5 shadow-sm">
+
+                <h2 id="weather-title" class="text-xl font-bold text-gray-950">Météo de la pépinière</h2>
+
+                <!-- Location -->
+                <div
+                    class="mt-4 flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-3 shadow-sm">
+                    <img src="./src/images/location.png" alt="" aria-hidden="true" class="h-5 w-5">
+                    <span class="flex-1 text-sm font-semibold text-gray-800">Kénitra, Maroc</span>
+                    <img src="./src/images/down.png" alt="" aria-hidden="true" class="h-3.5 w-3.5 shrink-0">
+                </div>
+
+                <!-- Main Weather -->
+                <div class="mt-7 flex items-center justify-center gap-3">
+                    <img src="./src/images/weather.png" alt="Ensoleillé avec quelques nuages"
+                        class="h-24 w-24 object-contain transition-transform duration-500 hover:scale-110">
+                    <div>
+                        <p id="weather-temperature" class="text-4xl font-bold tracking-tight text-gray-950">24°C</p>
+                        <p id="weather-condition" class="font-bold text-green-700">Ensoleillé</p>
+                    </div>
+                </div>
+
+                <!-- Weather Details -->
+                <div class="mt-7 grid grid-cols-2 divide-x divide-green-200">
+                    <div class="flex items-center justify-center gap-2 pr-2">
+                        <img src="./src/images/outline.png" alt="" aria-hidden="true" class="h-8 w-8 object-contain">
+                        <div>
+                            <p class="text-xs text-gray-700">Vent</p>
+                            <p id="wind-speed" class="text-sm font-bold text-gray-950">12 km/h</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 pl-2">
+                        <img src="./src/images/drop-silhouette.png" alt="" aria-hidden="true"
+                            class="h-8 w-8 object-contain">
+                        <div>
+                            <p class="text-xs text-gray-700">Pluie</p>
+                            <p id="rain-amount" class="text-sm font-bold text-gray-950">0 mm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watering Advice -->
+                <div class="relative z-10 mt-7 flex items-start gap-3 rounded-2xl bg-green-100/80 p-3">
+                    <img src="./src/images/decoration.png" alt="" aria-hidden="true"
+                        class="h-8 w-8 shrink-0 object-contain">
+                    <p class="text-sm leading-relaxed text-gray-800">
+                        <span class="font-bold text-green-800">Arrosage conseillé :</span>
+                        modéré aujourd'hui.
+                    </p>
+                </div>
+
+            </aside>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="text-white">
+        <p>© 2026 FloraDesk - Gestion de Pépinière</p>
+    </footer>
+
+</body>
+
+</html>
