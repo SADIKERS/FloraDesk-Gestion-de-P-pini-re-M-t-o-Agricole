@@ -546,6 +546,135 @@
             </aside>
         </section>
 
+        <!-- Add Plant Section -->
+        <section id="add-plant" aria-labelledby="add-plant-title"
+            class="mt-6 grid grid-cols-1 gap-6 rounded-2xl border border-green-200 bg-white/90 p-5 shadow-sm lg:grid-cols-[300px_1fr] lg:gap-7 lg:p-6">
+
+            <!-- Section Introduction -->
+            <div
+                class="flex items-center gap-4 border-b border-green-200 pb-5 lg:items-center lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6">
+                <img src="./src/images/plant.png" alt="Illustration d'une plante en pot"
+                    class="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28">
+                <div>
+                    <h2 id="add-plant-title" class="text-xl font-bold leading-tight text-gray-950">
+                        Ajouter une nouvelle plante
+                    </h2>
+                    <p class="mt-2 text-sm leading-relaxed text-gray-700">
+                        Remplissez les informations ci-contre pour ajouter une plante à l'inventaire.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Add Plant Form -->
+            <form id="add-plant-form" class="flex flex-col gap-5">
+
+                <!-- First Row -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- Plant Name -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-name" class="text-sm font-semibold text-gray-900">
+                            Nom de la plante <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="plant-name" name="name" placeholder="Ex. Menthe Verte" required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                    </div>
+
+                    <!-- Scientific Name -->
+                    <div class="flex flex-col gap-2">
+                        <label for="scientific-name" class="text-sm font-semibold text-gray-900">
+                            Nom scientifique
+                        </label>
+                        <input type="text" id="scientific-name" name="scientificName" placeholder="Ex. Mentha spicata"
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                    </div>
+
+                    <!-- Category -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-category" class="text-sm font-semibold text-gray-900">
+                            Catégorie <span class="text-red-500">*</span>
+                        </label>
+                        <select id="plant-category" name="category" required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                            <option value="" selected disabled>Sélectionner</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Second Row -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <!-- Exposition -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-exposition" class="text-sm font-semibold text-gray-900">
+                            Exposition <span class="text-red-500">*</span>
+                        </label>
+                        <select id="plant-exposition" name="exposition" required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                            <option value="" selected disabled>Sélectionner</option>
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Lumière indirecte">Lumière indirecte</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                    </div>
+
+                    <!-- Watering -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-watering" class="text-sm font-semibold text-gray-900">
+                            Arrosage <span class="text-red-500">*</span>
+                        </label>
+                        <select id="plant-watering" name="watering" required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                            <option value="" selected disabled>Sélectionner</option>
+                            <option value="Faible">Faible</option>
+                            <option value="Modéré">Modéré</option>
+                            <option value="Fréquent">Fréquent</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-quantity" class="text-sm font-semibold text-gray-900">
+                            Quantité <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="plant-quantity" name="quantity" min="0" step="1" value="0" required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                    </div>
+
+                    <!-- Price -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-price" class="text-sm font-semibold text-gray-900">
+                            Prix unitaire (DH) <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="plant-price" name="price" min="0" step="0.01" value="0" required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col justify-end gap-3 sm:flex-row">
+                    <button type="reset"
+                        class="flex h-11 items-center justify-center gap-2 rounded-xl border border-green-200 bg-white px-5 text-sm font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-green-400 hover:bg-green-50 hover:shadow-md active:scale-95">
+                        <img src="./src/images/circular.png" alt="" class="h-5 w-5 object-contain">
+                        Réinitialiser
+                    </button>
+
+                    <button type="submit"
+                        class="flex h-11 items-center justify-center gap-2 rounded-xl bg-green-700 px-6 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-800 hover:shadow-md active:scale-95">
+                        <img src="./src/images/add.png" alt="" class="h-5 w-5 object-contain brightness-0 invert">
+                        Ajouter la plante
+                    </button>
+                </div>
+            </form>
+        </section>
+
+
     </main>
 
     <!-- Footer -->
