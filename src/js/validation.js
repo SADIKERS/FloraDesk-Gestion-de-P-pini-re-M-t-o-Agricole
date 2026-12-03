@@ -4,24 +4,34 @@ export function validerPlante(plant) {
     const scientificRegex = /^[A-Za-z\s.-]{2,60}$/;
     const priceRegex = /^\d+(\.\d{1,2})?$/;
     const quantityRegex = /^\d+$/;
+    const imageRegex = /^https?:\/\/\S+$/i;
 
-    if (!nameRegex.test(plant.name)) return "Nom invalide";
+    const errors = {};
 
+    // Name validation
+    if (!nameRegex.test(plant.name)) {
+        errors.name = "Nom invalide";
+    }
+
+    // Scientific name validation
     if (plant.scientificName && !scientificRegex.test(plant.scientificName)) {
-        return "Nom scientifique invalide";
+        errors.scientificName = "Nom scientifique invalide";
     }
 
-    if (!priceRegex.test(String(plant.price)) || Number(plant.price) <= 0) {
-        return "Prix invalide";
-    }
-
+    // Quantity validation
     if (!quantityRegex.test(String(plant.quantity))) {
-        return "Quantité invalide";
+        errors.quantity = "Quantité invalide";
     }
 
-    if (!plant.category || !plant.exposition || !plant.watering) {
-        return "Veuillez remplir tous les champs obligatoires";
+    // Price validation
+    if (!priceRegex.test(String(plant.price)) || Number(plant.price) <= 0) {
+        errors.price = "Prix invalide";
     }
 
-    return null;
+    // Image validation
+    if (!imageRegex.test(plant.image)) {
+        errors.image = "URL de l'image invalide";
+    }
+
+    return errors;
 }

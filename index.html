@@ -218,47 +218,9 @@
                 </div>
 
                 <!-- Plants Grid -->
-                <div id="plants-grid" class="grid grid-cols-2 gap-2  max-h-[750px] overflow-y-auto sm:grid-cols-3 lg:grid-cols-4">
-                    
-                </div>
+                <div id="plants-grid"
+                    class="grid grid-cols-2 gap-2  max-h-[400px] overflow-y-auto sm:grid-cols-3 lg:grid-cols-4">
 
-                <!-- Pagination -->
-                <div id="pagination-container"
-                    class="mt-5 flex flex-col gap-4 border-t border-green-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-
-                    <!-- Results Information -->
-                    <p id="pagination-info" class="text-center text-sm font-medium text-gray-700 sm:text-left"
-                        aria-live="polite">
-                        Affichage de 1 à 12 sur 120 plantes
-                    </p>
-
-                    <!-- Pagination Controls -->
-                    <nav aria-label="Pagination des plantes" class="flex flex-wrap items-center justify-center gap-2">
-
-                        <!-- Previous Button -->
-                        <button id="prev-page" type="button" aria-label="Page précédente"
-                            class="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-white text-gray-700 transition-all hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-40">
-
-                            <img src="./src/images/arrow.png" alt="" aria-hidden="true" class="h-5 w-5 object-contain">
-                        </button>
-
-                        <!-- Page Numbers -->
-                        <div id="page-numbers" class="flex flex-wrap items-center justify-center gap-2"
-                            aria-label="Numéros des pages">
-
-                            <!-- JavaScript will generate page buttons here -->
-
-                        </div>
-
-                        <!-- Next Button -->
-                        <button id="next-page" type="button" aria-label="Page suivante"
-                            class="flex h-10 w-10 items-center justify-center rounded-xl border border-green-200 bg-white text-gray-700 transition-all hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-40">
-
-                            <img src="./src/images/right-arrow.png" alt="" aria-hidden="true"
-                                class="h-5 w-5 object-contain">
-                        </button>
-
-                    </nav>
                 </div>
 
 
@@ -389,7 +351,7 @@
             <form id="add-plant-form" class="flex flex-col gap-5">
 
                 <!-- First Row -->
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
                     <!-- Plant Name -->
                     <div class="flex flex-col gap-2">
@@ -398,6 +360,7 @@
                         </label>
                         <input type="text" id="plant-name" name="name" placeholder="Ex. Menthe Verte" required
                             class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                        <p id="name-error" class="text-xs text-red-600" aria-live="polite"></p>
                     </div>
 
                     <!-- Scientific Name -->
@@ -407,6 +370,7 @@
                         </label>
                         <input type="text" id="scientific-name" name="scientificName" placeholder="Ex. Mentha spicata"
                             class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                        <p id="scientific-error" class="text-xs text-red-600" aria-live="polite"></p>
                     </div>
 
                     <!-- Category -->
@@ -423,7 +387,20 @@
                             <option value="Succulente">Succulente</option>
                             <option value="Plante ornementale">Plante ornementale</option>
                         </select>
+                        <p id="category-error" class="text-xs text-red-600" aria-live="polite"></p>
                     </div>
+
+                    <!-- Plant Image -->
+                    <div class="flex flex-col gap-2">
+                        <label for="plant-image" class="text-sm font-semibold text-gray-900">
+                            Image URL <span class="text-red-500">*</span>
+                        </label>
+                        <input type="url" id="plant-image" name="image" placeholder="https://example.com/plant.jpg"
+                            required
+                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                        <p id="image-error" class="text-xs text-red-600" aria-live="polite"></p>
+                    </div>
+
                 </div>
 
                 <!-- Second Row -->
@@ -442,6 +419,8 @@
                             <option value="Lumière indirecte">Lumière indirecte</option>
                             <option value="Ombre">Ombre</option>
                         </select>
+                        <p id="exposition-error" class="text-xs text-red-600" aria-live="polite"></p>
+
                     </div>
 
                     <!-- Watering -->
@@ -456,6 +435,7 @@
                             <option value="Modéré">Modéré</option>
                             <option value="Fréquent">Fréquent</option>
                         </select>
+                        <p id="watering-error" class="text-xs text-red-600" aria-live="polite"></p>
                     </div>
 
                     <!-- Quantity -->
@@ -463,8 +443,11 @@
                         <label for="plant-quantity" class="text-sm font-semibold text-gray-900">
                             Quantité <span class="text-red-500">*</span>
                         </label>
-                        <input type="number" id="plant-quantity" name="quantity" min="0" step="1" value="0" required
-                            class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                        <input type="text" id="plant-quantity" name="quantity" min="0" step="1" value="0" required
+                        class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800
+                        outline-none transition-all duration-300 focus:border-green-600 focus:ring-2
+                        focus:ring-green-100">
+                        <p id="quantity-error" class="text-xs text-red-600" aria-live="polite"></p>
                     </div>
 
                     <!-- Price -->
@@ -472,11 +455,12 @@
                         <label for="plant-price" class="text-sm font-semibold text-gray-900">
                             Prix unitaire (DH) <span class="text-red-500">*</span>
                         </label>
-                        <input type="number" id="plant-price" name="price" min="0" step="0.01" value="0" required
+                        <input type="text" id="plant-price" name="price" min="0" step="0.01" value="0" required
                             class="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition-all duration-300 focus:border-green-600 focus:ring-2 focus:ring-green-100">
+                        <p id="price-error" class="text-xs text-red-600" aria-live="polite"></p>
                     </div>
+
                 </div>
-                <p id="form-message" class="text-sm" aria-live="polite"></p>
                 <!-- Form Actions -->
                 <div class="flex flex-col justify-end gap-3 sm:flex-row">
                     <button type="reset"

@@ -1,4 +1,4 @@
-export function afficherStatiques(plants){
+export function afficherStatistiques(plants){
     const totalPlants = plants.length;
 
     const totalQuantite = plants.reduce((acc, plant) =>{
@@ -15,6 +15,6 @@ export function afficherStatiques(plants){
 
     document.querySelector("#total-plants").textContent = totalPlants;
     document.querySelector("#total-quantity").textContent = totalQuantite;
-    document.querySelector("#stock-value").textContent = `${totalValeur} DH`;
+    document.querySelector("#stock-value").textContent = `${totalValeur.toLocaleString("fr-FR")} DH`;
     document.querySelector("#critical-stock").textContent = stockCritique;
 }

@@ -15,10 +15,10 @@ export async function chargerplantes() {
     }
 }
 
-export function afficherplantes(plantes) {
+export function afficherplantes(plants) {
     const grid = document.querySelector("#plants-grid");
 
-    grid.innerHTML = plantes.map(plant => {
+    grid.innerHTML = plants.map(plant => {
        return `<article
                   data-id="${plant.id}" class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
                  <div class="relative h-20 overflow-hidden sm:h-24">
@@ -39,16 +39,16 @@ export function afficherplantes(plantes) {
                      <p class="truncate text-[10px] italic text-gray-600 sm:text-xs">${plant.scientificName}</p>
                     <div class="mt-3 flex items-center justify-between gap-1">
                          <span class="flex items-center gap-1 text-sm font-bold text-red-600"><img
-                                   src="./src/images/file.png" alt="" class="h-5 w-5 shrink-0">${plant.quantity} unité</span>
+                                   src="./src/images/file.png" alt="" class="h-7 w-7 shrink-0">${plant.quantity} unité</span>
                         <span class="flex items-center gap-1 text-sm font-bold text-orange-600"><img
                                    src="./src/images/money.png" alt="" class="h-5 w-5 shrink-0">${plant.price} price</span>
                      </div>
                     <div class="mt-3 flex justify-end gap-2">
-                         <button type="button" data-action="edit" aria-label="Modifier ${plant.name}"
+                         <button type="button" data-action="modifier" aria-label="Modifier ${plant.name}"
                             class="flex h-9 w-9 items-center justify-center rounded-xl bg-green-100 transition-all duration-300 hover:scale-110 hover:bg-green-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700">
                             <img src="./src/images/pencil.png" alt="" class="h-5 w-5">
                         </button>
-                         <button type="button" data-action="delete" aria-label="Supprimer ${plant.name}"
+                         <button type="button" data-action="supprimer" aria-label="Supprimer ${plant.name}"
                             class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 transition-all duration-300 hover:scale-110 hover:bg-red-200 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
                             <img src="./src/images/delete.png" alt="" class="h-5 w-5">
                         </button>
