@@ -2,13 +2,17 @@ import { chargerplantes, afficherplantes } from "./plants.js";
 import { afficherStatistiques } from "./dashboard.js";
 import { validerPlante } from "./validation.js";
 import { initialiserFiltres } from "./filters.js";
+import "./weather.js";
+
 
 let plants = [];
 let modificationId = null;
+let suppressionId = null;
 
+const appliquerFiltres = initialiserFiltres(() => plants, afficherplantes);
 
 function rafraichir() {
-    afficherplantes(plants);
+    appliquerFiltres();
     afficherStatistiques(plants);
 }
 async function getplants() {
@@ -96,6 +100,9 @@ form.addEventListener("submit", function (event) {
 });
 
 const grid = document.querySelector("#plants-grid");
+const deleteModal = document.querySelector("#delete-modal");
+const cancelDelete = document.querySelector("#cancel-delete");
+const confirmDelete = document.querySelector("#confirm-delete");
 
 grid.addEventListener("click", function (event) {
     const button = event.target.closest("button[data-action]");
@@ -129,24 +136,12 @@ grid.addEventListener("click", function (event) {
         form.scrollIntoView({ behavior: "smooth" });
     }
     if (action === "supprimer") {
+        suppressionId = id;
 
-        if (action === "supprimer") {
-
-            const confirmation = confirm(`Voulez-vous vraiment supprimer ${plant.name} ?`);
-
-            if (!confirmation) {
-                return;
-            }
-            plants = plants.filter(plant => plant.id !== id);
-            if (modificationId === id) {
-                annulerModification();
-                form.reset();
-            }
-            rafraichir();
-        }
+        deleteModal.classList.remove("hidden");
+        deleteModal.classList.add("flex");
     }
 });
-
 
 const cancelButton = document.querySelector("#cancel-edit");
 cancelButton.addEventListener("click", function () {
@@ -154,5 +149,30 @@ cancelButton.addEventListener("click", function () {
     form.reset();
 
 });
+// Annuler la suppression
+cancelDelete.addEventListener("click", function () {
+    deleteModal.classList.add("hidden");
+    deleteModal.classList.remove("flex");
 
+    suppressionId = null;
+});
+
+
+// Confirmer la suppression
+confirmDelete.addEventListener("click", function () {
+
+    plants = plants.filter(plant => plant.id !== suppressionId);
+
+    if (modificationId === suppressionId) {
+        annulerModification();
+        form.reset();
+    }
+
+    rafraichir();
+
+    deleteModal.classList.add("hidden");
+    deleteModal.classList.remove("flex");
+
+    suppressionId = null;
+});
 getplants();
