@@ -2,7 +2,9 @@ import { chargerplantes, afficherplantes } from "./plants.js";
 import { afficherStatistiques } from "./dashboard.js";
 import { validerPlante } from "./validation.js";
 import { initialiserFiltres } from "./filters.js";
+import { getStoragePlants, savePlants } from "./storage.js";
 import "./weather.js";
+
 
 
 let plants = [];
@@ -16,8 +18,16 @@ function rafraichir() {
     afficherStatistiques(plants);
 }
 async function getplants() {
+
     try {
-        plants = await chargerplantes();
+        const plantesSauvegardes = getStoragePlants();
+        if (plantesSauvegardes !== null) {
+            plants = plantesSauvegardes;
+        } else {
+            plants = await chargerplantes();
+            savePlants(plants);
+        }
+
         rafraichir();
     }
     catch (error) {
@@ -56,10 +66,24 @@ form.addEventListener("submit", function (event) {
 
         document.querySelector("#name-error").textContent = Erreur.name || "";
         document.querySelector("#scientific-error").textContent = Erreur.scientificName || "";
+        document.querySelector("#category-error").textContent = Erreur.category || "";
+        document.querySelector("#image-error").textContent = Erreur.image || "";
+        document.querySelector("#exposition-error").textContent = Erreur.exposition || "";
+        document.querySelector("#watering-error").textContent = Erreur.watering || "";
         document.querySelector("#quantity-error").textContent = Erreur.quantity || "";
         document.querySelector("#price-error").textContent = Erreur.price || "";
-        document.querySelector("#image-error").textContent = Erreur.image || "";
 
+        return;
+    }
+
+    const nomExiste = plants.some(plant =>
+        plant.name.trim().toLowerCase() === nouvellePlante.name.trim().toLowerCase()
+        && plant.id !== modificationId
+    );
+
+    if (nomExiste) {
+        document.querySelector("#name-error").textContent =
+            "Cette plante existe déjà dans l'inventaire.";
         return;
     }
 
@@ -87,6 +111,8 @@ form.addEventListener("submit", function (event) {
     formMessage.textContent = message;
 
 
+
+    savePlants(plants);
 
     rafraichir();
     form.reset();
@@ -167,6 +193,8 @@ confirmDelete.addEventListener("click", function () {
         annulerModification();
         form.reset();
     }
+
+    savePlants(plants);
 
     rafraichir();
 
