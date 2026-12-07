@@ -1,4 +1,6 @@
 
+import { saveweatherVille, getweatherville } from "./storage.js";
+
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
 
@@ -39,6 +41,8 @@ async function rechercherVille(nom) {
 
         const weatherData = await weatherResponse.json();
         const meteo = weatherData.current;
+
+        saveweatherVille(ville.name);
 
         // 3. Afficher les résultats
         selectedCity.textContent = `${ville.name}, ${ville.country}`;
@@ -109,4 +113,5 @@ cityInput.addEventListener("keydown", function (event) {
 });
 
 // Météo initiale
-rechercherVille("Safi");
+
+rechercherVille(getweatherville());

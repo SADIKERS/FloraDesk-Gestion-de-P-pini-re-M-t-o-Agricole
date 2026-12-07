@@ -8,7 +8,7 @@ export async function chargerplantes() {
         }
         const data = await response.json();
         return data.plants;
-        
+
     } catch (error) {
         console.error("Erreur :", error);
         throw error;
@@ -19,7 +19,7 @@ export function afficherplantes(plants) {
     const grid = document.querySelector("#plants-grid");
 
     grid.innerHTML = plants.map(plant => {
-       return `<article
+        return `<article
                   data-id="${plant.id}" class="group overflow-hidden rounded-xl border border-black bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green-300 hover:shadow-lg">
                  <div class="relative h-20 overflow-hidden sm:h-24">
                         <img src="${plant.image}"
@@ -57,4 +57,3 @@ export function afficherplantes(plants) {
         </article>`
     }).join("");
 }
-        
