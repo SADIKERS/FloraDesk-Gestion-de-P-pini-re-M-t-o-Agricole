@@ -1,15 +1,19 @@
-
 export async function chargerplantes() {
     try {
+        // Fetch katjib data mn fichier plants.json
         const response = await fetch("./plants.json");
-        if (!response.ok) {
 
+        if (!response.ok) {
             throw new Error("Erreur de chargement des plantes");
         }
+
+        // Conversion dyal réponse l JSON
         const data = await response.json();
+
         return data.plants;
 
     } catch (error) {
+        // Gestion dyal erreur f chargement
         console.error("Erreur :", error);
         throw error;
     }

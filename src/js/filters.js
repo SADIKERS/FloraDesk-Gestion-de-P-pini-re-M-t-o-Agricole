@@ -1,20 +1,23 @@
 
 export function initialiserFiltres(getPlants, afficher) {
 
+    // Selection dyal les éléments HTML
     const searchInput = document.querySelector("#plant-search");
     const categoryFilter = document.querySelector("#category-filter");
     const sortSelect = document.querySelector("#plant-sort");
 
+    // Function katappliqui recherche, filtres w tri
     function appliquerFiltres() {
 
+        // Kanjibou tableau actuel dyal les plantes
         const plants = getPlants();
 
-        // 1. Récupérer les valeurs des filtres
+        // Récupération dyal valeurs mn les inputs
         const recherche = searchInput.value.trim().toLowerCase();
         const categorie = categoryFilter.value;
         const tri = sortSelect.value;
 
-        // 2. Filtrer les plantes
+        // Filtrage dyal les plantes selon recherche w catégorie
         let resultat = plants.filter(plant => {
 
             const matchRecherche =
@@ -27,7 +30,7 @@ export function initialiserFiltres(getPlants, afficher) {
             return matchRecherche && matchCategorie;
         });
 
-        // 3. Trier les plantes
+        // Tri dyal les plantes selon choix dyal utilisateur
         resultat.sort((a, b) => {
 
             switch (tri) {
@@ -55,14 +58,15 @@ export function initialiserFiltres(getPlants, afficher) {
             }
         });
 
-        // 4. Afficher le résultat
+        // Affichage dyal résultat final
         afficher(resultat);
     }
 
-    // Écouter les changements
+    // Events: kol ma utilisateur ybeddel recherche, catégorie wla tri
     searchInput.addEventListener("input", appliquerFiltres);
     categoryFilter.addEventListener("change", appliquerFiltres);
     sortSelect.addEventListener("change", appliquerFiltres);
 
+    // Kanrj3o function bach main.js y9der y3ayet liha
     return appliquerFiltres;
 }
