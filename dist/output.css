@@ -70,7 +70,6 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -1222,15 +1221,6 @@ main {
   50% {
     transform: translateY(-5px) rotate(8deg);
   }
-}
-body:has(#dashboard:target) nav a[href="#dashboard"], body:has(#inventory:target) nav a[href="#inventory"], body:has(#weather:target) nav a[href="#weather"], body:has(#add-plant:target) nav a[href="#add-plant"] {
-  background-color: #dcfce7;
-  color: #166534;
-  box-shadow: 0 2px 8px rgb(22 101 52 / 10%);
-}
-body:not(:has(:target)) nav a[href="#dashboard"] {
-  background-color: #dcfce7;
-  color: #166534;
 }
 @property --tw-translate-x {
   syntax: "*";

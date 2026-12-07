@@ -43,18 +43,3 @@ main {
     50% { transform: translateY(-5px) rotate(8deg); }
 }
 
-/* Active Navigation Link */
-body:has(#dashboard:target) nav a[href="#dashboard"],
-body:has(#inventory:target) nav a[href="#inventory"],
-body:has(#weather:target) nav a[href="#weather"],
-body:has(#add-plant:target) nav a[href="#add-plant"] {
-    background-color: #dcfce7;
-    color: #166534;
-    box-shadow: 0 2px 8px rgb(22 101 52 / 10%);
-}
-
-/* Default Active Link */
-body:not(:has(:target)) nav a[href="#dashboard"] {
-    background-color: #dcfce7;
-    color: #166534;
-}
